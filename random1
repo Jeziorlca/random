@@ -1,0 +1,12 @@
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = "C:\Program Files\Trend Micro\OfficeScan Client\pccnt.exe"
+$psi.Arguments = "C:\some\folder\to\scan"
+$psi.UseShellExecute = $false
+$psi.RedirectStandardOutput = $true
+$psi.RedirectStandardError  = $true
+$p = [System.Diagnostics.Process]::Start($psi)
+$p.WaitForExit()
+$exit = $p.ExitCode
+$out = $p.StandardOutput.ReadToEnd()
+$err = $p.StandardError.ReadToEnd()
+$exit, $out.Length, $err.Length
